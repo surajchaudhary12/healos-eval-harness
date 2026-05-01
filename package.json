@@ -1,0 +1,31 @@
+{
+  "name": "server",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "bun build ./src/index.ts --target=bun --format=esm --outdir=dist",
+    "check-types": "tsc -b --noEmit",
+    "compile": "bun build --compile --minify --sourcemap --bytecode ./src/index.ts --outfile server",
+    "dev": "bun run --hot src/index.ts",
+    "eval": "bun run src/cli/eval.ts",
+    "start": "bun run dist/index.js"
+  },
+  "dependencies": {
+    "@test-evals/auth": "workspace:*",
+    "@test-evals/db": "workspace:*",
+    "@test-evals/env": "workspace:*",
+    "@test-evals/llm": "workspace:*",
+    "@test-evals/shared": "workspace:*",
+    "better-auth": "catalog:",
+    "drizzle-orm": "^0.45.1",
+    "dotenv": "catalog:",
+    "hono": "^4.8.2",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@test-evals/config": "workspace:*",
+    "@types/bun": "catalog:",
+    "tsdown": "^0.21.9",
+    "typescript": "catalog:"
+  }
+}
